@@ -1,0 +1,8 @@
+﻿TTS
+kokoro
+soundfile
+ebooklib
+beautifulsoup4
+numpy
+torch==2.5.1
+torchaudio==2.5.1
