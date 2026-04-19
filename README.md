@@ -1,4 +1,4 @@
-﻿# AI To TTS EPUB Helper
+﻿# AI Epub to Audiobook Converter
 
 This is a project to convert an EPUB book file into an audiobook in .m4b format.  This project is a wrapper around XTTS_v2 and ffmpeg, and works by providing a voice sample to the model. 
 
