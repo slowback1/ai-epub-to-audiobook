@@ -78,6 +78,29 @@ python convert-epubs-dir-to-audiobooks.py input --recursive --silence 2.0
 python convert-epubs-dir-to-audiobooks.py input --sample-rate 24000
 ```
 
+## Testing sample voices
+
+A small helper script is included to quickly test a recorded speaker sample with the XTTS_v2 model without processing an entire book. It will generate a short WAV using the sample voice and save it to `output/{sample}.wav`.
+
+Usage (examples):
+
+```cmd
+python test-sample-voice.py --sample sample --text "Hello, this is a voice test."
+```
+
+The `--sample` (or `-s`) argument can be either the base name of a file inside `samples/` (for example `sample` will use `samples/sample.wav`), or a path to an existing `.wav` file.
+
+By default the script uses the `tts_models/multilingual/multi-dataset/xtts_v2` model. You can override this with `--model`.
+
+Output:
+
+- Generated WAV is written to `output/{sample}.wav` (the `output/` directory will be created if needed).
+
+Notes:
+
+- The script will attempt to use CUDA if available. If you only have CPU it will still run but will be slower.
+- If the model needs to download weights, the first run may take a while and requires network access.
+
 Notes and troubleshooting
 
 - The first run will download the TTS model weights (this may take a while and requires network access). The model also benefits from a reasonably powerful GPU; CPU-only runs can be extremely slow.
